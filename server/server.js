@@ -13,7 +13,8 @@ app.use(cors());
 app.use(express.json());
 
 const storage = multer.memoryStorage();
-const upload = multer({ storage: storage });
+// Files are held in memory, so cap the size to stop oversized uploads exhausting it.
+const upload = multer({ storage: storage, limits: { fileSize: 10 * 1024 * 1024, files: 1 } });
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const API_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models/';

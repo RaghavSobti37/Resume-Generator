@@ -4,6 +4,15 @@ import { generateSummary, generateProjectHighlights, getReadmeContent, generateP
 import RefineDropdown from './RefineDropdown';
 import RefineHelpModal from './RefineHelpModal';
 
+// Job descriptions come from uploaded resumes and saved data; escape them before
+// they are placed into HTML so markup in a resume cannot run as script.
+const escapeHtml = (value) => String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 const ResumePreview = ({ userData, setUserData, projects, setProjects, allTechStack, handleSaveData, jobDescription }) => {
 
     const [isSaved, setIsSaved] = useState(false);
@@ -402,7 +411,7 @@ const ResumePreview = ({ userData, setUserData, projects, setProjects, allTechSt
                                         __html: (job.description || '')
                                             .split('\n')
                                             .filter(line => line.trim())
-                                            .map(line => `<li>${line.replace(/^-/, '').trim()}</li>`)
+                                            .map(line => `<li>${escapeHtml(line.replace(/^-/, '').trim())}</li>`)
                                             .join('')
                                     }}
                                 />
